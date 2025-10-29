@@ -1,0 +1,252 @@
+/**************
+ * Variables HSL basadas en el color Olivo (62°)
+ * Olivo Oscuro: hsl(62, 35%, 40%); -> Contraste principal, Navbar, Footer (Default)
+ * Olivo Base: hsl(62, 23%, 63%); -> Fondo Principal (Body) y Hover
+ * Amarillo Énfasis: hsl(50, 75%, 60%); -> Warning y detalles
+ * Verde Éxito: hsl(120, 40%, 40%); -> Success y precios
+ ***************/
+:root {
+  --color-olivo-dark: hsl(62, 35%, 40%); /* Olivo Oscuro */
+  --color-olivo-base: hsl(62, 23%, 63%); /* Olivo Base (Fondo Principal y Hover) */
+  --color-secundario: hsl(50, 75%, 60%); /* Amarillo Énfasis */
+  --color-exito: hsl(120, 40%, 40%); /* Verde Éxito */
+  --color-fondo-claro: var(--color-olivo-base); /* USAMOS EL OLIVO BASE COMO FONDO DEL BODY */
+
+  /* Variables Bootstrap personalizadas con tus colores */
+  --bs-primary: var(--color-olivo-dark);
+  --bs-success: var(--color-exito);
+  --bs-warning: var(--color-secundario);
+}
+
+body {
+  margin: 16px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Fondo del Body con nuestro color HSL (Olivo Base) */
+.bg-custom-light {
+  background-color: var(--color-fondo-claro) !important;
+}
+
+/* Navbar y Footer con nuestro Olivo Oscuro */
+.bg-custom-dark {
+  background-color: var(--color-olivo-dark) !important;
+  /* Añadimos transición para un cambio de color suave */
+  transition: background-color 0.3s ease;
+}
+
+/* ESTILOS AGREGADOS PARA EL EFECTO HOVER */
+
+/* Aplicar el efecto de fondo al navbar */
+.navbar.bg-custom-dark:hover {
+  background-color: var(--color-olivo-base) !important;
+  /* Ajustamos el color del texto para que contraste con el fondo claro */
+  color: var(--color-olivo-dark) !important;
+}
+
+/* Asegurar que los enlaces del navbar cambien de color en el hover general */
+.navbar.bg-custom-dark:hover .nav-link,
+.navbar.bg-custom-dark:hover .navbar-brand {
+  color: var(--color-olivo-dark) !important;
+}
+
+/* Aplicar el efecto de fondo al footer */
+footer.bg-custom-dark:hover {
+  background-color: var(--color-olivo-base) !important;
+  color: var(--color-olivo-dark) !important; /* Cambiamos el color del texto a oscuro */
+}
+
+/* Asegurar que los iconos del footer cambien de color en el hover general */
+footer.bg-custom-dark:hover a {
+  color: var(--color-olivo-dark) !important;
+}
+
+/**************
+ * Tipografía y Elementos Estructurales
+ **************/
+
+h1 {
+  color: var(--color-olivo-dark);
+  border-bottom: 4px solid currentColor;
+}
+
+h2 {
+  color: var(--color-olivo-dark);
+}
+
+p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  color: rgb(80, 80, 80);
+}
+
+li {
+  color: var(--color-olivo-dark);
+}
+
+th {
+  color: var(--color-olivo-dark);
+}
+
+td {
+  color: var(--color-olivo-dark);
+}
+
+un { /* Corregido: asumimos que querías un estilo de enlace */
+  color: var(--color-olivo-dark);
+  border-bottom: 2px solid currentColor;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-exito);
+}
+
+/* Color para el encabezado de marca (text-primary) */
+.text-primary {
+  color: var(--color-olivo-dark) !important;
+}
+
+/* Color para el texto de precios (text-success) */
+.text-success {
+  color: var(--color-exito) !important;
+}
+
+/* Estilo para el banner promocional */
+#Banner {
+  background-color: var(--color-olivo-dark) !important;
+}
+
+/* Estilos de botones Bootstrap */
+
+/* Botón y elementos Primarios (Olivo Oscuro) */
+.btn-primary,
+.nav-pills .nav-link.active,
+.navbar-nav .nav-link.active,
+.nav-tabs .nav-link.active {
+  --bs-btn-bg: var(--color-olivo-dark);
+  --bs-btn-border-color: var(--color-olivo-dark);
+  --bs-btn-hover-bg: hsl(62, 45%, 30%);
+  --bs-btn-hover-border-color: hsl(62, 45%, 30%);
+}
+
+/* Botones de Contorno Primario */
+.btn-outline-primary {
+  --bs-btn-color: var(--color-olivo-dark);
+  --bs-btn-border-color: var(--color-olivo-dark);
+  --bs-btn-hover-bg: var(--color-olivo-dark);
+  --bs-btn-hover-color: #fff;
+}
+
+/* Botón de Advertencia (Amarillo Énfasis) */
+.btn-warning {
+  --bs-btn-bg: var(--color-secundario);
+  --bs-btn-border-color: var(--color-secundario);
+  --bs-btn-hover-bg: hsl(50, 85%, 50%);
+  --bs-btn-hover-border-color: hsl(50, 85%, 50%);
+  --bs-btn-color: #333; /* Texto oscuro para contraste */
+}
+
+/* Botón de Éxito (Verde Natural) */
+.btn-success {
+  --bs-btn-bg: var(--color-exito);
+  --bs-btn-border-color: var(--color-exito);
+  --bs-btn-hover-bg: hsl(120, 50%, 30%);
+  --bs-btn-hover-border-color: hsl(120, 50%, 30%);
+}
+
+/* Estilo de la tabla (thead-dark) */
+.table-dark {
+  --bs-table-bg: var(--color-olivo-dark);
+  --bs-table-color: white;
+}
+
+
+/* Estilo de ejemplo para el testimonio VIP (resaltar con el color de énfasis) */
+.testimonio-vip {
+  border: 2px solid var(--color-secundario) !important;
+}
+
+/* Sugerencia opcional para que la imagen de la card no se deforme */
+.object-fit-cover {
+  object-fit: cover;
+}
+
+/* ==================================== */
+/* 🚀 ESTILOS PARA EL CARRITO DE COMPRAS */
+/* ==================================== */
+
+/* Estilo para cada ítem que se agrega al contenedor de "items-carrito" */
+.item-carrito {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+
+.item-carrito:last-child {
+  border-bottom: none; /* Quitar la línea divisoria del último elemento */
+}
+
+/* Estilo para el contenedor de información y el botón de eliminar */
+.item-info {
+  flex-grow: 1;
+}
+
+/* Asegurar que el precio se muestre con el color de éxito */
+.item-precio {
+  font-weight: bold;
+  color: var(--color-exito);
+  white-space: nowrap;
+}
+
+/* ====== Botón flotante WhatsApp ====== */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366; /* Mantenemos el verde WhatsApp */
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 1055;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease, opacity .2s ease;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.whatsapp-float.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+  background-color: #20b954;
+  transform: scale(1.08);
+  outline: none;
+}
+
+@media (max-width: 575.98px) {
+  footer {
+    padding-bottom: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    transition: none;
+  }
+}
